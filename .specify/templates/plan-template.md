@@ -31,7 +31,10 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+**Constitution alignment:** All gates are determined based on the constitution at `.specify/memory/constitution.md`. Review each relevant principle:
+- Core Principles (Art I): Actor mapping, trust over growth, vertical slices, MVP scope, mobile-first
+- Domain Rules (Art II): Inventory integrity, order state machine, money handling, multi-vendor separation, idempotency, auditability
+- Quality & Testing (Art IV): Spec-first, test-first, E2E coverage, definition of done, simplicity
 
 ## Project Structure
 

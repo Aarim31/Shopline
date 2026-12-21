@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopline - Shop products and offers</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/hover_effects.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <nav aria-label="Main">
+      <a class="brand" href="/">Shopline</a>
+      <a href="/cart" class="cart-link">Cart <span id="cart-count" class="cart-count" aria-label="items in cart">0</span></a>
+      <div class="auth-links">
+        <a href="/seller" data-auth="seller" hidden>Seller Dashboard</a>
+        <a href="/signup" data-auth="signup">Sign Up</a>
+        <a href="/login" data-auth="login">Log In</a>
+        <span id="user-display" hidden></span>
+        <a href="/logout" data-auth="logout" hidden>Log Out</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="home-heading">
+      <h1 id="home-heading">Welcome to Shopline</h1>
+      <p>Discover products from independent sellers.</p>
+    </section>
+
+    <section id="offers-section" class="offers-section" aria-labelledby="offers-heading" hidden>
+      <h2 id="offers-heading">Sales &amp; Special Offers</h2>
+      <div id="offers-list" class="product-grid"></div>
+    </section>
+
+    <section aria-labelledby="products-heading">
+      <h2 id="products-heading">All Products</h2>
+      <form id="product-filters" class="filter-bar" role="search" novalidate>
+        <div class="filter-field">
+          <label for="search-input">Search products</label>
+          <input type="search" id="search-input" name="q" placeholder="Search by keyword">
+        </div>
+        <div class="filter-field">
+          <label for="category-select">Category</label>
+          <select id="category-select" name="category">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary">Search</button>
+      </form>
+      <p id="products-status" class="status-message" role="status" aria-live="polite"></p>
+      <div id="products-list" class="product-grid"></div>
+    </section>
+  </main>
+
+  <script src="/main.js"></script>
+</body>
+</html>

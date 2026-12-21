@@ -1,0 +1,202 @@
+/* Localized hover spotlight, keyboard focus, touch press and reduced-motion styles (FR-024 - FR-026, FR-027, FR-028). */
+
+:where(
+  a,
+  button,
+  .btn-primary,
+  .btn-secondary,
+  .product-card,
+  .offers-section,
+  .seller-product,
+  .cart-item
+) {
+  position: relative;
+  isolation: isolate;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-radius: 85px;
+  --spot-color: rgba(96, 165, 250, 0.16);
+  --spot-static: rgba(96, 165, 250, 0.10);
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+}
+
+:where(
+  a,
+  button,
+  .btn-primary,
+  .btn-secondary,
+  .product-card,
+  .offers-section,
+  .seller-product,
+  .cart-item
+)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--spot-x) var(--spot-y),
+    var(--spot-color) 0,
+    transparent var(--spot-radius)
+  );
+  transition: opacity 180ms ease-out;
+}
+
+/* Glow on dark/primary controls; localized darkening on light secondary controls so text contrast stays intact (WCAG AA >= 4.5:1). */
+:where(.btn-primary, button[type="submit"].btn-primary) {
+  --spot-color: rgba(255, 255, 255, 0.12);
+  --spot-static: rgba(255, 255, 255, 0.08);
+}
+
+:where(.btn-secondary, .remove-product, .remove-btn) {
+  --spot-color: rgba(15, 23, 42, 0.18);
+  --spot-static: rgba(15, 23, 42, 0.12);
+}
+
+:where(.offers-section) {
+  --spot-color: rgba(245, 158, 11, 0.22);
+  --spot-static: rgba(245, 158, 11, 0.14);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(
+    a,
+    button,
+    .btn-primary,
+    .btn-secondary,
+    .product-card,
+    .offers-section,
+    .seller-product,
+    .cart-item
+  ):hover:not(:disabled):not([aria-disabled="true"])::before {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  :where(
+    a,
+    button,
+    .btn-primary,
+    .btn-secondary,
+    .product-card,
+    .offers-section,
+    .seller-product,
+    .cart-item
+  ):active:not(:disabled):not([aria-disabled="true"])::before {
+    opacity: 1;
+  }
+}
+
+/* Brief programmatic press feedback for touch/pen pointers. */
+:where(
+  a,
+  button,
+  .btn-primary,
+  .btn-secondary,
+  .product-card,
+  .offers-section,
+  .seller-product,
+  .cart-item
+).is-pressed:not(:disabled):not([aria-disabled="true"])::before {
+  opacity: 1;
+}
+
+/* Disabled controls never show the hover effect. */
+:where(a, button, .btn-primary, .btn-secondary):disabled::before,
+:where(a, button, .btn-primary, .btn-secondary)[aria-disabled="true"]::before {
+  opacity: 0 !important;
+}
+
+/* Keyboard focus indicator, independent of hover (WCAG 2.1 AA focus visible). */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #050811, 0 0 0 5px rgba(125, 211, 252, 0.35);
+}
+
+a:focus-visible::before,
+button:focus-visible::before,
+.product-card:focus-within::before {
+  opacity: 1;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--spot-color) 0,
+    transparent var(--spot-radius)
+  );
+}
+
+/* Reduced motion: replace pointer-following animation with a static highlight. */
+@media (prefers-reduced-motion: reduce) {
+  :where(
+    a,
+    button,
+    .btn-primary,
+    .btn-secondary,
+    .product-card,
+    .offers-section,
+    .seller-product,
+    .cart-item
+  ),
+  :where(
+    a,
+    button,
+    .btn-primary,
+    .btn-secondary,
+    .product-card,
+    .offers-section,
+    .seller-product,
+    .cart-item
+  )::before {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :where(
+      a,
+      button,
+      .btn-primary,
+      .btn-secondary,
+      .product-card,
+      .offers-section,
+      .seller-product,
+      .cart-item
+    ):hover:not(:disabled):not([aria-disabled="true"])::before {
+      opacity: 1;
+      background: var(--spot-static);
+    }
+  }
+
+  :where(
+    a,
+    button,
+    .btn-primary,
+    .btn-secondary,
+    .product-card,
+    .offers-section,
+    .seller-product,
+    .cart-item
+  ):focus-visible::before,
+  :where(
+    a,
+    button,
+    .btn-primary,
+    .btn-secondary,
+    .product-card,
+    .offers-section,
+    .seller-product,
+    .cart-item
+  ).is-pressed:not(:disabled)::before {
+    opacity: 1;
+    background: var(--spot-static);
+  }
+}

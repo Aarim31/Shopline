@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add or Edit Product - Shopline</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/hover_effects.css">
+</head>
+<body data-page="seller-edit">
+  <header class="site-header">
+    <nav aria-label="Main">
+      <a class="brand" href="/">Shopline</a>
+      <a href="/cart" class="cart-link">Cart <span id="cart-count" class="cart-count" aria-label="items in cart">0</span></a>
+      <div class="auth-links">
+        <a href="/seller" data-auth="seller" hidden>Seller Dashboard</a>
+        <a href="/signup" data-auth="signup">Sign Up</a>
+        <a href="/login" data-auth="login">Log In</a>
+        <span id="user-display" hidden></span>
+        <a href="/logout" data-auth="logout" hidden>Log Out</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1 id="product-form-heading">Add Product</h1>
+    <p class="back-link"><a href="/seller">&larr; Back to Seller Dashboard</a></p>
+    <p id="seller-edit-status" class="status-message" role="status" aria-live="polite"></p>
+
+    <section id="seller-denied" class="denied-panel" hidden>
+      <p id="seller-denied-message">Seller access is required to add or edit products.</p>
+      <p><a href="/login">Log in</a> or <a href="/signup">create a seller account</a>.</p>
+    </section>
+
+    <section id="seller-edit-section" hidden>
+      <form id="product-form" novalidate>
+        <p class="form-error" role="alert" hidden></p>
+        <p class="form-success" role="status" hidden></p>
+
+        <div class="form-group">
+          <label for="product-title">Title</label>
+          <input type="text" id="product-title" name="title" required maxlength="200">
+          <p class="field-error" data-error-for="title" hidden></p>
+        </div>
+
+        <div class="form-group">
+          <label for="product-description">Description</label>
+          <textarea id="product-description" name="description" rows="4" required maxlength="5000"></textarea>
+          <p class="field-error" data-error-for="description" hidden></p>
+        </div>
+
+        <div class="form-group">
+          <label for="product-category">Category</label>
+          <input type="text" id="product-category" name="category" required maxlength="100">
+          <p class="field-error" data-error-for="category" hidden></p>
+        </div>
+
+        <div class="form-group">
+          <label for="product-price">Regular Price (USD)</label>
+          <input type="text" id="product-price" name="price" inputmode="decimal" placeholder="0.00" required>
+          <p class="field-error" data-error-for="price" hidden></p>
+        </div>
+
+        <div class="form-group">
+          <label for="product-stock">Stock Quantity</label>
+          <input type="number" id="product-stock" name="stock_quantity" min="0" step="1" required>
+          <p class="field-error" data-error-for="stock_quantity" hidden></p>
+        </div>
+
+        <fieldset class="form-fieldset">
+          <legend>Product Image</legend>
+          <div class="form-group">
+            <label for="image-url">Image URL (http or https)</label>
+            <input type="url" id="image-url" name="image_url" placeholder="https://example.com/photo.jpg" data-field="images">
+            <p class="field-error" data-error-for="images" hidden></p>
+          </div>
+          <div class="form-group">
+            <label for="image-file">Or upload an image (PNG, JPEG, WebP or GIF, max 2 MB)</label>
+            <input type="file" id="image-file" accept="image/png,image/jpeg,image/webp,image/gif">
+          </div>
+          <p id="image-file-status" class="status-message" role="status" aria-live="polite"></p>
+          <img id="image-preview" class="image-preview" alt="Selected product image preview" hidden>
+        </fieldset>
+
+        <fieldset class="form-fieldset">
+          <legend>Optional Offer</legend>
+          <p class="hint">Leave all offer fields blank for no offer. Choose either a sale price or a discount percentage.</p>
+          <div class="form-group">
+            <label for="offer-sale-price">Sale Price (USD)</label>
+            <input type="text" id="offer-sale-price" name="offer_sale_price" inputmode="decimal" data-field="offer.sale_price">
+            <p class="field-error" data-error-for="offer.sale_price" hidden></p>
+          </div>
+          <div class="form-group">
+            <label for="offer-discount">Or Discount Percentage (%)</label>
+            <input type="number" id="offer-discount" name="offer_discount_percentage" min="1" max="99" step="0.01" data-field="offer.discount_percentage">
+            <p class="field-error" data-error-for="offer.discount_percentage" hidden></p>
+          </div>
+          <div class="form-group">
+            <label for="offer-start">Offer Start Time</label>
+            <input type="datetime-local" id="offer-start" name="offer_start_time" data-field="offer.start_time">
+            <p class="field-error" data-error-for="offer.start_time" hidden></p>
+          </div>
+          <div class="form-group">
+            <label for="offer-end">Offer End Time</label>
+            <input type="datetime-local" id="offer-end" name="offer_end_time" data-field="offer.end_time">
+            <p class="field-error" data-error-for="offer.end_time" hidden></p>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn-primary" id="save-product-btn">Save Product</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/main.js"></script>
+</body>
+</html>

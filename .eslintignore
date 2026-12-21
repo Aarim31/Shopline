@@ -1,0 +1,27 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+node_modules/
+
+# test coverage
+coverage/
+
+# build output
+dist/
+build/
+
+# runtime env
+.env*
+
+# logs
+*.log
+
+# IDE/VSCode
+.vscode/
+.idea/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp

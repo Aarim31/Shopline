@@ -79,7 +79,11 @@
 
 <!--
   ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right functional requirements.
+  Fill them out with the right functional requirements. **Constitution check:**
+  - Money MUST be stored as integer minor units (e.g. paisa/cents) with explicit currency code
+  - Overselling is a defect; stock must be decremented atomically at checkout
+  - Order state transitions must follow the defined state machine
+  - Each order splits per seller into sub-orders; sellers see only their own products/orders/earnings
 -->
 
 ### Functional Requirements

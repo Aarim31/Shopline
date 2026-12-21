@@ -1,0 +1,492 @@
+openapi: 3.0.3
+info:
+  title: Storefront MVP API
+  description: API for the Storefront MVP feature (accounts, products, cart, offers)
+  version: 1.0.0
+  contact:
+    name: Storefront MVP
+servers:
+  - url: http://localhost:4000/api
+    description: Development server
+
+paths:
+  /auth/signup:
+    post:
+      summary: Register a new account
+      operationId: signup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name:
+                  type: string
+                  minLength: 2
+                  description: User's full name
+                email:
+                  type: string
+                  format: email
+                  description: User's email address
+                password:
+                  type: string
+                  minLength: 6
+                  description: User's password
+      responses:
+        '201':
+          description: Account created and user signed in
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                      name:
+                        type: string
+                      email:
+                        type: string
+                  token:
+                    type: string
+        '400':
+          description: Validation error (e.g., missing fields, invalid email)
+        '409':
+          description: Email already in use
+
+  /auth/login:
+    post:
+      summary: Log in with existing account
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                  description: User's email address
+                password:
+                  type: string
+                  description: User's password
+      responses:
+        '200':
+          description: User signed in; return token and user data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                      name:
+                        type: string
+                      email:
+                        type: string
+                      role:
+                        type: string
+                        enum: [buyer, seller]
+                  token:
+                    type: string
+        '401':
+          description: Invalid credentials; error message does not reveal whether email exists (constitution Art III.2, FR-006)
+
+  /auth/logout:
+    post:
+      summary: Log out current user
+      operationId: logout
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Session ended
+
+  /auth/password-reset-request:
+    post:
+      summary: Request password reset link by email
+      operationId: passwordResetRequest
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+                  format: email
+                  description: User's email address
+      responses:
+        '200':
+          description: Reset link sent; error message does not reveal whether email exists
+
+  /auth/password-reset-confirm:
+    post:
+      summary: Confirm password reset with token
+      operationId: passwordResetConfirm
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, new_password]
+              properties:
+                token:
+                  type: string
+                  description: Reset token from email link
+                new_password:
+                  type: string
+                  minLength: 6
+                  description: New password
+      responses:
+        '200':
+          description: Password reset complete; user can now log in
+
+  /products:
+    get:
+      summary: List products with browsing and filtering
+      operationId: listProducts
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+            description: Filter by category
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+            description: Search keyword (title/description)
+        - name: on_sale
+          in: query
+          required: false
+          schema:
+            type: boolean
+            description: Show only products with active offers
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+            description: Page number
+        - name: page_size
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+            description: Items per page
+      summary: List products with browsing and filtering
+      operationId: listProducts
+      responses:
+        '200':
+          description: Paginated list of products
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ProductSummary'
+                  total:
+                    type: integer
+                    description: Total number of products matching filters
+                  page:
+                    type: integer
+                  page_size:
+                    type: integer
+        '400':
+          description: Invalid query parameters
+
+  /products/{id}:
+    get:
+      summary: Get product details
+      operationId: getProduct
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Product details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductDetail'
+        '404':
+          description: Product not found
+
+  /cart:
+    get:
+      summary: Get current cart for user/session
+      operationId: getCart
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Cart with items and totals
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+        '404':
+          description: Cart not found
+
+  /cart/items:
+    post:
+      summary: Add product to cart
+      operationId: addToCart
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [product_id, quantity]
+              properties:
+                product_id:
+                  type: string
+                  format: uuid
+                  description: Product to add
+                quantity:
+                  type: integer
+                  minimum: 1
+                  default: 1
+                  description: Quantity to add
+      responses:
+        '200':
+          description: Cart updated; item added
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+        '400':
+          description: Invalid input (e.g., product out of stock, quantity exceeds available stock)
+        '401':
+          description: Authentication required for user cart
+
+  /cart/items/{product_id}:
+    put:
+      summary: Update cart item quantity
+      operationId: updateCartItem
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: product_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [quantity]
+              properties:
+                quantity:
+                  type: integer
+                  minimum: 1
+                  description: New quantity
+      responses:
+        '200':
+          description: Cart item updated
+        '400':
+          description: Quantity exceeds available stock
+
+  /cart/items/{product_id}:
+    delete:
+      summary: Remove item from cart
+      operationId: removeCartItem
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: product_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Item removed from cart
+        '404':
+          description: Item not in cart
+
+  /products/{id}/offer:
+    get:
+      summary: Check if product has active offer
+      operationId: getProductOffer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Offer details if active
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  has_offer:
+                    type: boolean
+                  sale_price:
+                    type: string
+                    format: decimal
+                  discount_percentage:
+                    type: string
+                    format: decimal
+                  ends_at:
+                    type: string
+                    format: date-time
+        '404':
+          description: Product not found or no active offer
+
+components:
+  schemas:
+    ProductSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        category:
+          type: string
+        regular_price:
+          type: string
+          format: decimal
+        sale_price:
+          type: string
+          format: decimal
+        has_offer:
+          type: boolean
+        stock_quantity:
+          type: integer
+        status:
+          type: string
+          enum: [active, out_of_stock, removed]
+
+    ProductDetail:
+      allOf:
+        - $ref: '#/components/schemas/ProductSummary'
+        - type: object
+          properties:
+            description:
+              type: string
+            images:
+              type: array
+              items:
+                type: string
+                format: uri
+            offer:
+              $ref: '#/components/schemas/OfferDetail'
+
+    OfferDetail:
+      type: object
+      properties:
+        sale_price:
+          type: string
+          format: decimal
+          description: discounted price (may be null if discount_percentage used)
+        discount_percentage:
+          type: string
+          format: decimal
+          description: percentage off (0-100; may be null if sale_price used)
+        start_time:
+          type: string
+          format: date-time
+        end_time:
+          type: string
+          format: date-time
+
+    Cart:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+          nullable: true
+        session_id:
+          type: string
+          nullable: true
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartItem'
+        subtotal:
+          type: string
+          format: decimal
+          description: Sum of unit_price * quantity for all items (before discounts)
+        total:
+          type: string
+          format: decimal
+          description: Final total after applying active offers per item
+        item_count:
+          type: integer
+          description: Total number of items (sum of quantities)
+
+    CartItem:
+      type: object
+      properties:
+        product_id:
+          type: string
+          format: uuid
+        product_title:
+          type: string
+        quantity:
+          type: integer
+        unit_price:
+          type: string
+          format: decimal
+        line_total:
+          type: string
+          format: decimal
+          description: unit_price * quantity
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Short error summary
+        message:
+          type: string
+          description: Detailed error message (user-friendly, does not reveal sensitive info)
+        status_code:
+          type: integer

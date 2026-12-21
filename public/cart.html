@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - Shopline</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/hover_effects.css">
+</head>
+<body data-page="cart">
+  <header class="site-header">
+    <nav aria-label="Main">
+      <a class="brand" href="/">Shopline</a>
+      <a href="/cart" class="cart-link">Cart <span id="cart-count" class="cart-count" aria-label="items in cart">0</span></a>
+      <div class="auth-links">
+        <a href="/seller" data-auth="seller" hidden>Seller Dashboard</a>
+        <a href="/signup" data-auth="signup">Sign Up</a>
+        <a href="/login" data-auth="login">Log In</a>
+        <span id="user-display" hidden></span>
+        <a href="/logout" data-auth="logout" hidden>Log Out</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Shopping Cart</h1>
+    <p id="cart-status" class="status-message" role="status" aria-live="polite"></p>
+
+    <p id="cart-empty" class="empty-state" hidden>Your cart is empty. <a href="/">Browse products</a></p>
+
+    <section id="cart-content" aria-label="Cart items" hidden>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-summary">
+        <p>Subtotal (before offers): <span id="cart-subtotal">$0.00</span></p>
+        <p class="cart-total">Cart total: <span id="cart-total">$0.00</span></p>
+        <p id="cart-savings" class="cart-savings" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/main.js"></script>
+</body>
+</html>

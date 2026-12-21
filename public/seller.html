@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Dashboard - Shopline</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/hover_effects.css">
+</head>
+<body data-page="seller">
+  <header class="site-header">
+    <nav aria-label="Main">
+      <a class="brand" href="/">Shopline</a>
+      <a href="/cart" class="cart-link">Cart <span id="cart-count" class="cart-count" aria-label="items in cart">0</span></a>
+      <div class="auth-links">
+        <a href="/seller" data-auth="seller" hidden>Seller Dashboard</a>
+        <a href="/signup" data-auth="signup">Sign Up</a>
+        <a href="/login" data-auth="login">Log In</a>
+        <span id="user-display" hidden></span>
+        <a href="/logout" data-auth="logout" hidden>Log Out</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Seller Dashboard</h1>
+    <p id="seller-status" class="status-message" role="status" aria-live="polite"></p>
+
+    <section id="seller-denied" class="denied-panel" hidden>
+      <p id="seller-denied-message">Seller access is required to manage products.</p>
+      <p><a href="/login">Log in</a> or <a href="/signup">create a seller account</a>.</p>
+    </section>
+
+    <section id="seller-products-section" aria-labelledby="seller-products-heading" hidden>
+      <p><a href="/seller/edit/new" class="btn-primary" id="add-product-link">Add Product</a></p>
+      <h2 id="seller-products-heading">Your Products</h2>
+      <p id="seller-empty" class="empty-state" hidden>You have not added any products yet.</p>
+      <div id="seller-products" class="seller-products"></div>
+    </section>
+  </main>
+
+  <script src="/main.js"></script>
+</body>
+</html>

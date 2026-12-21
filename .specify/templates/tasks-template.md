@@ -155,6 +155,9 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX Performance optimization across all stories
 - [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
 - [ ] TXXX Security hardening
+- [ ] TXXX Audit log verification — confirm all money/stock/order-state changes are logged (Art II.7, Art III.2)
+- [ ] TXXX Mobile-first UI testing — verify on mid-range phone/4G (Art I.5)
+- [ ] TXXX Inventory integrity validation — confirm atomic stock decrement, no overselling (Art I.6)
 - [ ] TXXX Run quickstart.md validation
 
 ---
